@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Athira ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Georgia', serif;
+  background: linear-gradient(135deg, #ff6b8a, #ff4f7a);
+  color: white;
+  text-align: center;
+}
+
+/* Header */
+.header {
+  padding: 40px 20px 10px;
+}
+.header h1 {
+  font-size: 36px;
+}
+.header p {
+  font-size: 20px;
+  line-height: 1.6;
+}
+
+/* Photo section */
+.photo-wrapper {
+  position: relative;
+  width: 90%;
+  max-width: 820px;
+  height: 520px;
+  margin: 40px auto;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 4px solid white;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+}
+
+.photo-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: blur(22px) brightness(0.75);
+  transform: scale(1.2);
+  transition: background-image 1s ease;
+}
+
+.photo-main {
+  position: relative;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  margin: auto;
+  display: block;
+  z-index: 2;
+  border-radius: 12px;
+  transition: opacity 1s ease;
+}
+
+/* Buttons */
+button {
+  margin: 15px;
+  padding: 15px 30px;
+  font-size: 18px;
+  border: none;
+  border-radius: 40px;
+  background: white;
+  color: #ff4f7a;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+/* Surprise message */
+.surprise-message {
+  display: none;
+  margin: 30px auto;
+  width: 85%;
+  max-width: 700px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 20px;
+  padding: 25px;
+  font-size: 20px;
+  line-height: 1.7;
+  animation: fadeIn 1s ease;
+}
+
+.footer {
+  padding: 30px 20px 50px;
+  font-size: 22px;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+@media (max-width: 600px) {
+  .photo-wrapper {
+    height: 420px;
+  }
+  .header h1 {
+    font-size: 28px;
+  }
+}
+</style>
+</head>
+
+<body onclick="startMusic()">
+
+<div class="header">
+  <h1>🎉 Happy Birthday Athira 🎉</h1>
+  <p>
+    You are my miracle, my happiness, and my heart.<br>
+    Every day with you feels like a blessing.
+  </p>
+</div>
+
+<div class="photo-wrapper">
+  <div id="photoBg" class="photo-bg"></div>
+  <img id="photoMain" src="images/img1.jpg" class="photo-main">
+</div>
+
+<button onclick="showSurprise()">💖 Tap for a Surprise 💖</button>
+<button onclick="toggleMusic()">🎶 Play / Pause Music</button>
+
+<div id="surprise" class="surprise-message">
+  Athira ❤️<br><br>
+  You are not just my love, you are my home.<br>
+  Your smile heals me, your presence completes me.<br><br>
+  On your birthday, I promise to love you louder,
+  deeper, and forever.<br><br>
+  Always yours,<br>
+  <b>Atchyuth 💕</b>
+</div>
+
+<div class="footer">
+  ❤️ Happy Birthday My Love ❤️
+</div>
+
+<!-- 🎵 MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="music/love-song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const images = [
+  "images/img1.jpg","images/img2.jpg","images/img3.jpg",
+  "images/img4.jpg","images/img5.jpg","images/img6.jpg",
+  "images/img7.jpg","images/img8.jpg","images/img9.jpg","images/img10.jpg"
+];
+
+let index = 0;
+let musicStarted = false;
+
+const mainPhoto = document.getElementById("photoMain");
+const bgPhoto = document.getElementById("photoBg");
+const music = document.getElementById("bgMusic");
+
+bgPhoto.style.backgroundImage = `url('${images[0]}')`;
+
+setInterval(() => {
+  index = (index + 1) % images.length;
+  mainPhoto.style.opacity = 0;
+
+  setTimeout(() => {
+    mainPhoto.src = images[index];
+    bgPhoto.style.backgroundImage = `url('${images[index]}')`;
+    mainPhoto.style.opacity = 1;
+  }, 600);
+}, 4000);
+
+function showSurprise() {
+  document.getElementById("surprise").style.display = "block";
+}
+
+function startMusic() {
+  if (!musicStarted) {
+    music.play();
+    musicStarted = true;
+  }
+}
+
+function toggleMusic() {
+  if (music.paused) music.play();
+  else music.pause();
+}
+</script>
+
+</body>
+</html>
